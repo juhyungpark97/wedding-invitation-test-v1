@@ -5,7 +5,7 @@
   "author": "Ju Ho Nam <jhnamnam@gmail.com> (https://juhonamnam.github.io/)",
   "license": "MIT",
   "private": true,
-  "homepage": "https://juhonamnam.github.io/wedding-invitation",
+  "homepage": "https://juhyungpark97.github.io/wedding-invitation-test-v1",
   "type": "module",
   "scripts": {
     "dev": "vite",
