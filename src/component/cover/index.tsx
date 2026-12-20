@@ -41,7 +41,12 @@ export const Cover = () => {
       </div>
       {/* 커버 이미지 */}
       <div className="image-wrapper">
-        <img src={COVER_IMAGE} alt="sample" />
+        <img
+          src={COVER_IMAGE}
+          alt="신랑과 신부의 웨딩 사진"
+          fetchPriority="high"
+          decoding="async"
+        />
       </div>
       <div className="subtitle">Save the date for the wedding of</div>
       {/* 이름 표시 */}

@@ -3,6 +3,7 @@
 
 # production
 /build
+/src/image_v2
 
 # misc
 .DS_Store

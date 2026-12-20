@@ -10,7 +10,13 @@ import { GALLERY_IMAGES } from "../../images"
  */
 const CAROUSEL_ITEMS = GALLERY_IMAGES.map((item, idx) => (
   <div className="carousel-item" key={idx}>
-    <img src={item} draggable={false} alt={`${idx}`} />
+    <img
+      src={item}
+      draggable={false}
+      alt={`웨딩 사진 ${idx + 1}`}
+      loading="lazy"
+      decoding="async"
+    />
   </div>
 ))
 
@@ -50,14 +56,6 @@ type ClickMove = "left" | "right" | null
 export const Gallery = () => {
   const modalState = useState(false)
   const carouselRef = useRef<HTMLDivElement>({} as HTMLDivElement)
-
-  useEffect(() => {
-    // 이미지 프리로드 (Preload)
-    GALLERY_IMAGES.forEach((image) => {
-      const img = new Image()
-      img.src = image
-    })
-  }, [])
 
   // 슬라이드 인덱스 상태
   const [slide, _setSlide] = useState(0)
@@ -415,8 +413,10 @@ export const Gallery = () => {
               <img
                 key={idx}
                 src={image}
-                alt={`${idx}`}
+                alt={`웨딩 사진 ${idx + 1}`}
                 draggable={false}
+                loading="lazy"
+                decoding="async"
                 onClick={() => {
                   if (statusRef.current === "stationary") {
                     if (idx !== slideRef.current) {

@@ -30,13 +30,20 @@ export default defineConfig({
     react(),
     svgr(),
     createHtmlPlugin({
-      inject: {
-        data: {
-          GROOM_FULLNAME,
-          BRIDE_FULLNAME,
-          DESCRIPTION: `${WEDDING_DATE.format(WEDDING_DATE_FORMAT)} ${LOCATION}`,
+      pages: [
+        {
+          filename: "index.html",
+          template: "index.html",
+          injectOptions: {
+            data: {
+              GROOM_FULLNAME,
+              BRIDE_FULLNAME,
+              DESCRIPTION: `${WEDDING_DATE.format(WEDDING_DATE_FORMAT)} ${LOCATION}`,
+            },
+          },
         },
-      },
+        { filename: "theme-lab.html", template: "theme-lab.html" },
+      ],
     }),
     {
       name: "manifest-inject",
@@ -50,6 +57,14 @@ export default defineConfig({
     },
   ],
   server: { port: 3000, host: true },
-  build: { outDir: distFolder },
+  build: {
+    outDir: distFolder,
+    rollupOptions: {
+      input: {
+        main: "index.html",
+        themeLab: "theme-lab.html",
+      },
+    },
+  },
   base,
 })
