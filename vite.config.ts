@@ -42,11 +42,11 @@ export default defineConfig({
             },
           },
         },
-        { filename: "home/index.html", template: "home/index.html" },
-        { filename: "theme1/index.html", template: "theme1/index.html" },
-        { filename: "theme2/index.html", template: "theme2/index.html" },
-        { filename: "theme3/index.html", template: "theme3/index.html" },
-        { filename: "themes/index.html", template: "themes/index.html" },
+        { filename: "home.html", template: "home.html" },
+        { filename: "theme1.html", template: "theme1.html" },
+        { filename: "theme2.html", template: "theme2.html" },
+        { filename: "theme3.html", template: "theme3.html" },
+        { filename: "themes.html", template: "themes.html" },
       ],
     }),
     {
@@ -59,6 +59,19 @@ export default defineConfig({
         fs.writeFileSync(`${distFolder}/manifest.json`, processed)
       },
     },
+    {
+      name: "nested-route-html",
+      closeBundle() {
+        for (const route of ["home", "theme1", "theme2", "theme3", "themes"]) {
+          const source = `${distFolder}/${route}.html`
+          const routeDirectory = `${distFolder}/${route}`
+          if (fs.existsSync(source)) {
+            fs.mkdirSync(routeDirectory, { recursive: true })
+            fs.renameSync(source, `${routeDirectory}/index.html`)
+          }
+        }
+      },
+    },
   ],
   server: { port: 3000, host: true },
   build: {
@@ -66,11 +79,11 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: "index.html",
-        home: "home/index.html",
-        theme1: "theme1/index.html",
-        theme2: "theme2/index.html",
-        theme3: "theme3/index.html",
-        themes: "themes/index.html",
+        home: "home.html",
+        theme1: "theme1.html",
+        theme2: "theme2.html",
+        theme3: "theme3.html",
+        themes: "themes.html",
       },
     },
   },
