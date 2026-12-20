@@ -4,6 +4,15 @@ import App from "./App"
 import { ModalProvider } from "./component/modal"
 import { StoreProvider } from "./component/store"
 
+const routeName = window.location.pathname.split("/").filter(Boolean).at(-1)
+const themeByRoute: Record<string, string> = {
+  home: "rose",
+  theme1: "botanical",
+  theme2: "editorial",
+  theme3: "film",
+}
+document.documentElement.dataset.designTheme = themeByRoute[routeName ?? ""] ?? "rose"
+
 // 애플리케이션의 루트 요소를 가져와서 렌더링을 시작합니다.
 const root = ReactDOM.createRoot(document.getElementById("root") as HTMLElement)
 root.render(

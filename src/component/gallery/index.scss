@@ -57,6 +57,9 @@ $transition-duration: 0.3s;
             max-height: 100%;
             width: auto;
             height: auto;
+            border: var(--photo-frame);
+            border-radius: var(--photo-radius);
+            filter: var(--photo-filter);
           }
         }
       }
@@ -144,6 +147,9 @@ $transition-duration: 0.3s;
         width: 100%;
         height: 100%;
         object-fit: cover;
+        border: var(--photo-frame);
+        border-radius: var(--photo-radius);
+        filter: var(--photo-filter);
       }
     }
   }

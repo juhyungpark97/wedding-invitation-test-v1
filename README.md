@@ -136,7 +136,7 @@ npm run build
 
 ### Theme preview and image optimization
 
-- Open `/theme-lab.html` to preview the invitation with built-in themes or adjust its color variables.
+- Open `/themes/` to choose a full-screen invitation theme. The pages are available at `/home/`, `/theme1/`, `/theme2/`, and `/theme3/` without an iframe.
 - Wedding photos are stored as optimized WebP files under `src/images/optimized`; original camera files in `src/image_v2` are kept locally and ignored by Git.
 - Gallery images load on demand instead of preloading the full set.
 

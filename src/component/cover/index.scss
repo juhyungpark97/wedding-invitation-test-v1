@@ -28,6 +28,9 @@
     img {
       width: 100%;
       height: auto;
+      border: var(--photo-frame);
+      border-radius: var(--photo-radius);
+      filter: var(--photo-filter);
     }
   }
 

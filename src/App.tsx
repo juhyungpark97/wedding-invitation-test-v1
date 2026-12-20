@@ -51,6 +51,10 @@ function App() {
           {!STATIC_ONLY && <GuestBook />}
         </LazyDiv>
 
+        <a className="theme-menu-entry" href={`${import.meta.env.BASE_URL}/themes/`}>
+          다른 디자인 테마 보기
+        </a>
+
         {/* 카카오톡/링크 공유 버튼 */}
         <ShareButton />
       </div>
