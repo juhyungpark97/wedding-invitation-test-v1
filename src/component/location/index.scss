@@ -1,4 +1,32 @@
 .location {
+  .map-fallback,
+  .map-load-error {
+    padding: 1rem;
+    border: 1px solid var(--light-grey-color);
+    border-radius: 0.75rem;
+    background: var(--alt-bg-color);
+    text-align: center;
+    line-height: 1.7;
+
+    a {
+      display: inline-block;
+      margin: 0.35rem;
+      color: var(--dark-color);
+      text-decoration: underline;
+    }
+  }
+
+  .copy-address {
+    margin-top: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--dark-grey-color);
+    border-radius: 999px;
+    background: var(--white-color);
+    color: var(--dark-color);
+    font: inherit;
+    font-size: 0.85rem;
+  }
+
   .addr {
     line-height: 2;
     margin-bottom: 1rem;

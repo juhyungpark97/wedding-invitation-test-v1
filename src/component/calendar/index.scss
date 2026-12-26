@@ -1,4 +1,16 @@
 .calendar {
+  .calendar-download {
+    display: block;
+    margin: 1.25rem auto 0;
+    padding: 0.75rem 1.1rem;
+    border: 1px solid var(--dark-grey-color);
+    border-radius: 999px;
+    background: var(--white-color);
+    color: var(--dark-color);
+    font: inherit;
+    cursor: pointer;
+  }
+
   .calendar-wrapper {
     display: grid;
     grid-template-columns: repeat(7, 1fr);

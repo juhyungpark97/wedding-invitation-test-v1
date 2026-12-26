@@ -6,8 +6,8 @@ import tmapIcon from "../../icons/tmap-icon.png"
 import LockIcon from "../../icons/lock-icon.svg?react"
 import UnlockIcon from "../../icons/unlock-icon.svg?react"
 import {
-  KMAP_PLACE_ID,
   LOCATION,
+  LOCATION_ADDRESS,
   NMAP_PLACE_ID,
   WEDDING_HALL_POSITION,
 } from "../../const"
@@ -20,7 +20,15 @@ import { NAVER_MAP_CLIENT_ID } from "../../env"
  */
 export const Map = () => {
   // 네이버 지도 클라이언트 ID가 설정되어 있을 때만 지도를 렌더링합니다.
-  return NAVER_MAP_CLIENT_ID ? <NaverMap /> : <div>Map is not available</div>
+  return NAVER_MAP_CLIENT_ID ? (
+    <NaverMap />
+  ) : (
+    <div className="map-fallback" role="status">
+      <p>지도를 표시할 수 없습니다. 아래 지도 앱에서 위치를 확인해 주세요.</p>
+      <a href={`https://map.naver.com/p/search/${encodeURIComponent(`${LOCATION} ${LOCATION_ADDRESS}`)}`} target="_blank" rel="noreferrer">네이버 지도 열기</a>
+      <a href={`https://map.kakao.com/link/search/${encodeURIComponent(`${LOCATION} ${LOCATION_ADDRESS}`)}`} target="_blank" rel="noreferrer">카카오맵 열기</a>
+    </div>
+  )
 }
 
 /**
@@ -33,8 +41,22 @@ const NaverMap = () => {
 
   // 모바일에서 스크롤 중 지도가 조작되는 것을 방지하기 위한 잠금 상태
   const [locked, setLocked] = useState(true)
+  const [mapUnavailable, setMapUnavailable] = useState(false)
   const [showLockMessage, setShowLockMessage] = useState(false)
   const lockMessageTimeout = useRef<number | null>(null)
+
+  useEffect(() => {
+    const onLoadError = () => setMapUnavailable(true)
+    window.addEventListener("naver-map-load-error", onLoadError)
+    if (naver) setMapUnavailable(false)
+    const timeout = naver
+      ? undefined
+      : window.setTimeout(() => setMapUnavailable(true), 10000)
+    return () => {
+      window.removeEventListener("naver-map-load-error", onLoadError)
+      if (timeout) window.clearTimeout(timeout)
+    }
+  }, [naver])
 
   /**
    * 사용자 기기 종류(iOS, Android 등)를 확인합니다.
@@ -130,6 +152,11 @@ const NaverMap = () => {
 
         {/* 지도가 렌더링될 실제 요소 */}
         <div className="map-inner" ref={ref}></div>
+        {mapUnavailable && !naver && (
+          <div className="map-load-error" role="status">
+            네이버 지도를 불러오지 못했어요. 아래 지도 앱 버튼으로 위치를 확인해 주세요.
+          </div>
+        )}
       </div>
 
       {/* 내비게이션 앱 연결 버튼 모음 */}
@@ -171,7 +198,7 @@ const NaverMap = () => {
                 break
               default:
                 window.open(
-                  `https://map.kakao.com/link/map/${KMAP_PLACE_ID}`,
+                  `https://map.kakao.com/link/search/${encodeURIComponent(`${LOCATION} ${LOCATION_ADDRESS}`)}`,
                   "_blank",
                 )
                 break

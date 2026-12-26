@@ -27,6 +27,12 @@ export const useNaver = () => {
     if (!document.querySelector(`script[src="${NAVER_MAP_URL}"]`)) {
       const script = document.createElement("script")
       script.src = NAVER_MAP_URL
+      ;(window as any).navermap_authFailure = () => {
+        window.dispatchEvent(new Event("naver-map-load-error"))
+      }
+      script.addEventListener("error", () => {
+        window.dispatchEvent(new Event("naver-map-load-error"))
+      })
       document.head.appendChild(script)
       script.addEventListener("load", () => {
         setNaver((window as any).naver)

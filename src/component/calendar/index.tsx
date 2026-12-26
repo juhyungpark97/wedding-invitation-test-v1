@@ -3,8 +3,11 @@ import {
   BRIDE_FIRSTNAME,
   GROOM_FIRSTNAME,
   HOLIDAYS,
+  LOCATION,
+  LOCATION_ADDRESS,
   WEDDING_DATE,
   WEDDING_DATE_FORMAT,
+  WEDDING_END_DATE,
 } from "../../const"
 import { LazyDiv } from "../lazyDiv"
 
@@ -152,6 +155,39 @@ export const Calendar = () => {
           )}
         </div>
       </div>
+      <button
+        className="calendar-download"
+        type="button"
+        onClick={() => {
+          const utcFormat = (value: typeof WEDDING_DATE) => value.utc().format("YYYYMMDD[T]HHmmss[Z]")
+          const escapeIcs = (value: string) => value.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n")
+          const now = WEDDING_DATE.utc().format("YYYYMMDD[T]HHmmss[Z]")
+          const event = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Juhyung and Sooyoung//Wedding Invitation//KO",
+            "CALSCALE:GREGORIAN",
+            "BEGIN:VEVENT",
+            "UID:wedding-20270418T110000@juhyungpark97.github.io",
+            `DTSTAMP:${now}`,
+            `DTSTART:${utcFormat(WEDDING_DATE)}`,
+            `DTEND:${utcFormat(WEDDING_END_DATE)}`,
+            `SUMMARY:${escapeIcs(`${GROOM_FIRSTNAME} & ${BRIDE_FIRSTNAME} 결혼식`)}`,
+            `LOCATION:${escapeIcs(`${LOCATION}, ${LOCATION_ADDRESS}`)}`,
+            `DESCRIPTION:${escapeIcs(`${LOCATION}에서 열리는 결혼식에 초대합니다.`)}`,
+            "END:VEVENT",
+            "END:VCALENDAR",
+          ].join("\r\n")
+          const url = URL.createObjectURL(new Blob([event], { type: "text/calendar;charset=utf-8" }))
+          const link = document.createElement("a")
+          link.href = url
+          link.download = "wedding-invitation-2027-04-18.ics"
+          link.click()
+          URL.revokeObjectURL(url)
+        }}
+      >
+        캘린더에 일정 저장
+      </button>
     </LazyDiv>
   )
 }
